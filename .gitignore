@@ -1,0 +1,9 @@
+*.bin
+*.axf
+*.map
+/src/
+build/obj/
+build/key-functions.txt
+build/names-all.txt
+build/symbols-all.txt
+__pycache__/
