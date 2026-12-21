@@ -5,3 +5,5 @@ The Nova runs the same vendor firmware as the AYN Odin 3, so the decompile start
 The firmware mod is cerroverb/nova-controller-mod.
 
 GPL-3.0-or-later for my own code. The stock firmware belongs to its vendor and is not part of this repository.
+
+To build and check with your own files, set TOOLCHAIN to your Arm Compiler 6.18 folder (holding ac6/6.18/bin) and STOCK_FIRMWARE to your stock file. Without them the tools look under /opt.

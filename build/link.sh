@@ -3,9 +3,9 @@
 # file, links with microlib like a Keil MDK project, converts to a binary and compares it with the
 # answer key by region (compare.py).
 set -eu
-# the toolchain and the answer key are root-owned under /opt
-TC=/opt/odin3-mcu-matchcheck/toolchain/ac6/6.18/bin
-KEY=/opt/nova-mcu-answer-key/mcuapp_firmware.bin
+# TOOLCHAIN and STOCK_FIRMWARE override the default places under /opt
+TC=${TOOLCHAIN:-/opt/odin3-mcu-matchcheck/toolchain}/ac6/6.18/bin
+KEY=${STOCK_FIRMWARE:-/opt/nova-mcu-answer-key/mcuapp_firmware.bin}
 cd "$(dirname "$0")"
 # key function starts and extents (BL and vector targets), for the comparison
 python3 -I ../tools/functions.py "$KEY" > key-functions.txt

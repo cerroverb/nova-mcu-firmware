@@ -7,7 +7,7 @@ from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
 from capstone.arm import ARM_OP_MEM, ARM_REG_PC
 BASE = 0x08002800
 built = open('nova.bin', 'rb').read()
-key = open('/opt/nova-mcu-answer-key/mcuapp_firmware.bin', 'rb').read()
+key = open(os.environ.get('STOCK_FIRMWARE', '/opt/nova-mcu-answer-key/mcuapp_firmware.bin'), 'rb').read()
 md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
 md.detail = True
 pairs = {}

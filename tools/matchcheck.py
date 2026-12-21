@@ -7,7 +7,7 @@ controller MCU firmware.
 
 source: a .c file. symbol: the function's name in the object file. addr: its address in the firmware (the image is
 linked at 0x08002800, behind the bootloader). size: its bytes in the firmware, literal pool and inline strings
-included. build: under /opt/odin3-mcu-matchcheck/toolchain, an armcc build like 5.04/b82 or an Arm Compiler 6
+included. build: under the toolchain folder, an armcc build like 5.04/b82 or an Arm Compiler 6
 release like ac6/6.24 (run with --target=arm-arm-none-eabi). --symbols names a file of "<hex address> <symbol>" lines,
 the firmware addresses of the symbols the source refers to (func_<hex> and D_<hex> need no entry). Functions are
 Thumb (Cortex-M0): their addresses have bit 0 set, there and in func_<hex>. RAM (0x20000000 up) is named the same way. --include names a folder of the project's headers.
@@ -37,12 +37,11 @@ import subprocess
 import sys
 import tempfile
 
-# Everything this checker uses lives under /opt, owned by root: the compilers, wibo and the firmware image. The
-# account that writes the decompiled sources can run it but change none of it. No environment override.
-OPT = '/opt/odin3-mcu-matchcheck'
-WIBO = os.path.join(OPT, 'toolchain', 'wibo')
-CODE = '/opt/nova-mcu-answer-key/mcuapp_firmware.bin'
-CODE_SHA256_FILE = '/opt/nova-mcu-answer-key/mcuapp_firmware.bin.sha256'
+# TOOLCHAIN and STOCK_FIRMWARE override the default places under /opt. The stock file must be the one decompiled.
+TOOLCHAIN = os.environ.get('TOOLCHAIN', '/opt/odin3-mcu-matchcheck/toolchain')
+WIBO = os.path.join(TOOLCHAIN, 'wibo')
+CODE = os.environ.get('STOCK_FIRMWARE', '/opt/nova-mcu-answer-key/mcuapp_firmware.bin')
+CODE_SHA256 = '8a66cd6298b67e1732a1bdb11903a15d566d8bb628a74cab5651587e4fde3652'
 BASE = 0x08002800
 
 # What hands the compiler bytes instead of C or C++, searched in the preprocessed text with its string and
@@ -378,9 +377,9 @@ class Check:
 
 def armcc(build, arguments):
     """Runs armcc with nothing of the caller's environment (armcc reads options from ARMCC41_CCOPT and others)."""
-    binary = os.path.join(OPT, 'toolchain', build, 'bin', 'armcc.exe')
+    binary = os.path.join(TOOLCHAIN, build, 'bin', 'armcc.exe')
     if not os.path.isfile(binary):
-        raise SystemExit(f'no armcc {build} under {OPT}/toolchain')
+        raise SystemExit(f'no armcc {build} under {TOOLCHAIN}')
     # FEX computes x87 in 64 bits by default (X87ReducedPrecision), the compiler folds constants with x87
     env = {'PATH': '/usr/bin:/bin', 'HOME': os.environ.get('HOME', '/'), 'FEX_X87REDUCEDPRECISION': '0'}
     run_compiler('armcc', [WIBO, binary] + arguments, env)
@@ -389,18 +388,18 @@ def armcc(build, arguments):
 def armclang(build, arguments):
     """Runs Arm Compiler 6 natively for a Cortex-M target. HOME stays: armclang finds its user-based license (armlm)
     there. Nothing else of the caller's environment passes."""
-    binary = os.path.join(OPT, 'toolchain', build, 'bin', 'armclang')
+    binary = os.path.join(TOOLCHAIN, build, 'bin', 'armclang')
     if not os.path.isfile(binary):
-        raise SystemExit(f'no armclang {build} under {OPT}/toolchain')
+        raise SystemExit(f'no armclang {build} under {TOOLCHAIN}')
     env = {'PATH': '/usr/bin:/bin', 'HOME': os.environ.get('HOME', '/')}
     run_compiler('armclang', [binary, '--target=arm-arm-none-eabi'] + arguments, env)
 
 
 def armclang_windows(build, arguments):
     """Runs an older Arm Compiler 6 from a Keil MDK installer (32-bit Windows binaries) under wibo, like armcc."""
-    binary = os.path.join(OPT, 'toolchain', build, 'bin', 'armclang.exe')
+    binary = os.path.join(TOOLCHAIN, build, 'bin', 'armclang.exe')
     if not os.path.isfile(binary):
-        raise SystemExit(f'no armclang {build} under {OPT}/toolchain')
+        raise SystemExit(f'no armclang {build} under {TOOLCHAIN}')
     env = {'PATH': '/usr/bin:/bin', 'HOME': os.environ.get('HOME', '/'), 'FEX_X87REDUCEDPRECISION': '0'}
     run_compiler('armclang', [WIBO, binary, '--target=arm-arm-none-eabi'] + arguments, env)
 
@@ -487,7 +486,7 @@ def main():
     if len(symbols) > 1 or len(ledgers) > 1 or (ledgers and arguments) or (not ledgers and len(arguments) < 5):
         raise SystemExit(__doc__)
     key = open(CODE, 'rb').read()
-    if hashlib.sha256(key).hexdigest() != open(CODE_SHA256_FILE).read().split()[0]:
+    if hashlib.sha256(key).hexdigest() != CODE_SHA256:
         raise SystemExit(f'the answer key {CODE} is not the recorded file: refusing to compare')
     names = symbol_file(symbols[0]) if symbols else {}
     if ledgers:

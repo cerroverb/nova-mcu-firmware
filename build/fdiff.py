@@ -7,7 +7,7 @@ from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
 BASE = 0x08002800
 here = os.path.dirname(os.path.abspath(__file__))
 built = open(os.path.join(here, 'nova.bin'), 'rb').read()
-key = open('/opt/nova-mcu-answer-key/mcuapp_firmware.bin', 'rb').read()
+key = open(os.environ.get('STOCK_FIRMWARE', '/opt/nova-mcu-answer-key/mcuapp_firmware.bin'), 'rb').read()
 _, _, syms = read_object(os.path.join(here, 'nova.axf'))
 sym = next(s for s in syms if s['name'] == sys.argv[1] and s['kind'] == 2)
 b, bs = sym['value'] & ~1, sym['size']
