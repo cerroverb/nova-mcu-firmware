@@ -2,6 +2,6 @@ Tools and notes for the controller firmware of the Retroid Pocket Nova, from a m
 
 The Nova runs the same vendor firmware as the AYN Odin 3, so the decompile started from the Odin 3 one (cerroverb/odin3-controller-mod). docs/firmware-overview.md lists what the Nova firmware does differently, docs/BUILD.md how the image is rebuilt and checked.
 
-There is no firmware mod for the Nova yet.
+The firmware mod is cerroverb/nova-controller-mod.
 
 GPL-3.0-or-later for my own code. The stock firmware belongs to its vendor and is not part of this repository.
