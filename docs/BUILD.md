@@ -1,4 +1,4 @@
-Rebuilding the stock Nova controller application from the decompiled source and checking it byte for byte. The decompiled source (src/) is the vendor's code and is not part of this repository, so these steps need a copy of it in the working tree.
+Rebuilding the stock Nova controller application from the decompiled source and checking it byte for byte. The decompiled source (src/) is in cerroverb/nova-mcu-decomp, not in this repository.
 
 The result is build/nova.bin, 18704 bytes, sha256 8a66cd6298b67e1732a1bdb11903a15d566d8bb628a74cab5651587e4fde3652, the stock /vendor/firmware/mcuapp_firmware.bin V02.11.001.01 of the Retroid Pocket Nova (also in TheMuppets/proprietary_vendor_retroidpocket_RPN, lineage-24.0). The image is linked at 0x08002800, behind the 10 KB bootloader, which is not part of it.
 

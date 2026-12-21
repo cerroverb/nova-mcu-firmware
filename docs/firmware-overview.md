@@ -1,6 +1,6 @@
 Retroid Pocket Nova controller MCU application firmware, what differs from the AYN Odin 3 (state 2026-12-21)
 
-This describes the stock application image mcuapp_firmware.bin (18704 bytes, linked at 0x08002800, version V02.11.001.01 of 2026-01-05, sha256 8a66cd6298b67e1732a1bdb11903a15d566d8bb628a74cab5651587e4fde3652) as reconstructed in a matching decompile, which is not published. Everything not listed here works as in the Odin 3 image 10.001.01, described in cerroverb/odin3-controller-mod docs/firmware-overview.md, docs/input-path.md and docs/update-interface.md (its addresses are those of the Odin 3 image). Addresses below are Nova image addresses. Nothing here was measured on hardware.
+This describes the stock application image mcuapp_firmware.bin (18704 bytes, linked at 0x08002800, version V02.11.001.01 of 2026-01-05, sha256 8a66cd6298b67e1732a1bdb11903a15d566d8bb628a74cab5651587e4fde3652) as reconstructed in the matching decompile cerroverb/nova-mcu-decomp. Everything not listed here works as in the Odin 3 image 10.001.01, described in cerroverb/odin3-controller-mod docs/firmware-overview.md, docs/input-path.md and docs/update-interface.md (its addresses are those of the Odin 3 image). Addresses below are Nova image addresses. Nothing here was measured on hardware.
 
 Image
 
